@@ -1,6 +1,6 @@
-package demo.jwt.config;
+    package demo.jwt.config;
 
-import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -21,30 +21,30 @@ import org.springframework.security.provisioning.UserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
-import javax.sql.DataSource;
-import java.util.ArrayList;
-import java.util.List;
+    import javax.sql.DataSource;
+    import java.util.ArrayList;
+    import java.util.List;
 
 
-@Configuration
-@EnableWebSecurity
-public class SecurityConfig {
+    @Configuration
+    @EnableWebSecurity
+    public class SecurityConfig {
 
-    @Autowired
-    private DataSource dataSource;
-
-
-    @Bean
-    AuthenticationManager authenticationManager(
-            AuthenticationConfiguration authenticationConfiguration
-    ) throws Exception {
-        return authenticationConfiguration.getAuthenticationManager();
-    }
+        @Autowired
+        private DataSource dataSource;
 
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.cors().and().csrf().disable()
+        @Bean
+        AuthenticationManager authenticationManager(
+                AuthenticationConfiguration authenticationConfiguration
+        ) throws Exception {
+            return authenticationConfiguration.getAuthenticationManager();
+        }
+
+
+        @Bean
+        public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+            http.cors().and().csrf().disable()
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and().authorizeRequests()
                 .requestMatchers("/login").permitAll()
@@ -80,9 +80,9 @@ public class SecurityConfig {
 //            .httpBasic(Customizer.withDefaults())
 //            ;
 
-        //http.addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);
-        return http.build();
-    }
+            //http.addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);
+            return http.build();
+        }
 
 //    @Bean
 //    protected InMemoryUserDetailsManager configAuthentication() {
@@ -101,25 +101,25 @@ public class SecurityConfig {
 //        return new InMemoryUserDetailsManager(users);
 //    }
 
-    @Bean
-    public WebSecurityCustomizer webSecurityCustomizer() {
-        return (web) -> web.ignoring().requestMatchers("/", "/login");
-    }
+        @Bean
+        public WebSecurityCustomizer webSecurityCustomizer() {
+            return (web) -> web.ignoring().requestMatchers("/", "/login");
+        }
 
-    @Bean
-    public UserDetailsManager authenticateUsers() {
+        @Bean
+        public UserDetailsManager authenticateUsers() {
 
-        UserDetails user = User
+            UserDetails user = User
                 .withUsername("foo")
                 .password(PasswordEncoderFactories.createDelegatingPasswordEncoder()
                         .encode("foo"))
                 .authorities("USER")
                 .build();
-        JdbcUserDetailsManager users = new JdbcUserDetailsManager(dataSource);
-        users.setAuthoritiesByUsernameQuery("select id,username,password from users where username=?");
-        users.setUsersByUsernameQuery("select username, roles from users where username=?");
-        users.createUser(user);
-        return users;
-    }
+            JdbcUserDetailsManager users = new JdbcUserDetailsManager(dataSource);
+            users.setAuthoritiesByUsernameQuery("select id,username,password from users where username=?");
+            users.setUsersByUsernameQuery("select username, roles from users where username=?");
+            users.createUser(user);
+            return users;
+        }
 
-}
+    }
